@@ -464,6 +464,48 @@ describe("release smokes: a prerelease N's refusal leg", () => {
   });
 });
 
+describe("updater smokes: an app macOS relaunched outside the launched process group", () => {
+  /** Runs `script` after sourcing the shared modes, with /health served by the process RELAUNCHED. */
+  function smoke(script: string) {
+    const work = fs.mkdtempSync(path.join(tmpdir(), "relaunched-app-"));
+    try {
+      const r = Bun.spawnSync([
+        "bash",
+        "-c",
+        `WORK=${JSON.stringify(work)}; HEALTH=http://127.0.0.1:1/health; APP_BIN=/Applications/Presto.app/x
+        source ${JSON.stringify(path.join(SCRIPTS, "updater-smoke-modes.sh"))}
+        command sleep 60 & RELAUNCHED=$!
+        trap 'kill "$RELAUNCHED" 2>/dev/null' EXIT
+        serving() { [ "$(jobs -r -p)" = "$RELAUNCHED" ]; }
+        health_listener() { serving && echo "$RELAUNCHED"; }; curl() { serving; }
+        ps() { echo "$EXECUTABLE"; }; seq() { echo 1 2 3; }; sleep() { command sleep 0.1; }
+        APP_PID=999999999
+        ${script}`,
+      ]);
+      return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
+    } finally {
+      fs.rmSync(work, { recursive: true, force: true });
+    }
+  }
+
+  test("stop_app ends it by its executable path, and never another process on the port", () => {
+    const ours = smoke('EXECUTABLE="$APP_BIN"; stop_app');
+    expect(ours.code, ours.out).toBe(0);
+    const foreign = smoke("EXECUTABLE=/usr/bin/other; stop_app; echo $?; serving && echo alive");
+    expect(foreign.out).toContain("1\nalive");
+  });
+
+  test("a read-only launch is found in the app's own log files, and missing ones fail", () => {
+    const check = (line: string) =>
+      smoke(
+        `echo fine > "$WORK/app.log"; APP_LOG_DIR="$WORK/own logs"; mkdir "$APP_LOG_DIR"; ${line}; assert_never_read_only`,
+      );
+    expect(check('echo fine > "$APP_LOG_DIR/presto.2026-01-01.log"').code).toBe(0);
+    expect(check('echo "running read-only" > "$APP_LOG_DIR/presto.2026-01-01.log"').code).toBe(1);
+    expect(check(":").out).toContain("could not read every app log");
+  });
+});
+
 describe("release smokes: a prerelease N's legs, wired", () => {
   const MODES = readScript("updater-smoke-modes.sh");
 

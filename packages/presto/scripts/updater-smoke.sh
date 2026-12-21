@@ -56,6 +56,8 @@ HOST=$(jq -er '.plugins.updater.endpoints[0] | capture("^https://(?<host>[A-Za-z
 # Smoke feeds download from this reserved host (sign-release-updater-artifacts.sh says why).
 ARTIFACT_HOST="updater-smoke.test"
 CONFIG_DIR="$HOME/.presto"
+# LaunchServices gives an app it relaunches no stdout, so these files hold its only log lines.
+APP_LOG_DIR="$HOME/Library/Application Support/presto/logs"
 WORK="$(mktemp -d)"
 SERVE_DIR="$WORK/serve"
 mkdir -p "$SERVE_DIR"
@@ -192,7 +194,7 @@ APP_BIN=$(find "$APP/Contents/MacOS" -maxdepth 1 -type f \( -name Presto -o -nam
 [ -n "$APP_BIN" ] || { echo "FAIL: no main binary in $APP/Contents/MacOS"; exit 1; }
 
 dump_logs() {
-  for f in "$WORK"/app*.log; do
+  for f in "$WORK"/app*.log "$APP_LOG_DIR"/presto.*.log; do
     echo "── $(basename "$f") ──"; cat "$f" 2>/dev/null || true
   done
   echo "── feed log ──"; cat "$WORK/feed.log" 2>/dev/null || true
