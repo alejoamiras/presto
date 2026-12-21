@@ -58,7 +58,7 @@ fn stable_endpoint() -> &'static Url {
 }
 
 /// Each request's timeout on the candidate channel, so both feeds can answer inside
-/// [`FEED_TIMEOUT`]. It bounds the feed requests only: the plugin (2.11.0) builds the `Update` it
+/// [`FEED_TIMEOUT`]. It bounds the feed requests only: the plugin (2.14.1) builds the `Update` it
 /// returns with no timeout, so the download stays under the stall watchdog alone.
 pub const RC_ENDPOINT_TIMEOUT: Duration = Duration::from_secs(12);
 

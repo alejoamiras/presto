@@ -61,7 +61,7 @@ http = "1"
 # with a real parser (plan D15): it is ALREADY compiled into every build via tauri-utils, so this
 # direct dependency adds zero crates.
 plist = "1"
-tauri-plugin-updater = "2.11"
+tauri-plugin-updater = "2.14.1"
 tauri-plugin-process = "2"
 # The native picker, registered from Rust with no `dialog:*` grant, so its JS commands stay
 # unreachable. Exact pin: Cargo has no release-age gate.

@@ -46,12 +46,12 @@
     "@tailwindcss/postcss": "^4.3.3",
     "autoprefixer": "^10.5.4",
     "msgpackr": "1.12.1",
-    "npm": "11.21.1",
+    "npm": "11.21.3",
     "postcss": "^8.5.26",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "viem": "2.57.1",
-    "vite": "^8.3.4",
+    "vite": "^8.3.8",
     "vite-plugin-node-polyfills": "^0.28"
   }
 }
