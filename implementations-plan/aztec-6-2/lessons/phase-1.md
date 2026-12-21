@@ -6,12 +6,18 @@
 |---|---|---|
 | 1 | `reject` | `conditional approve` |
 | 2 | `approve` | `approve` |
+| 3, the macOS smoke fix | `conditional approve` | no answer (`limit`) |
+| 3, follow-up | `approve` | `approve` |
 
 - `GEMINI: answered (neon high rev=9c292aa in=237066 out=42226 cached=4046180 tools=72 6m54s conf=changed)`. The `conf` change is the branch's upstream entry in `.git/config`, written by our own `git push -u` during the call.
 - `GEMINI: answered (neon high rev=07276ec in=27746 out=5908 cached=967109 tools=7 0m50s)`
+- `GEMINI: unavailable (limit in=56034 out=17094 cached=2264754)`
+- `GEMINI: answered (neon high rev=a296cf8 in=17514 out=897 cached=627924 tools=1 0m18s)`
 - Codex's first answer reviewed nothing: it ran no command and asked for access. It counted for nothing, and the resume quoted the source inline.
 
 Adopted: `tauri-plugin-webdriver` 0.2.4 (0.2.1 binds WebView2 0.38 while Tauri 2.12 binds 0.39, which only a Windows build shows); Node 24.22.1 pinned in `_e2e-webdriver.yml` (WebdriverIO 10 requires it); the `tar` reason names CI's repeat of the production build and the deploy token; a comment on the updater floor.
+
+Round 3: adopted a README note that a macOS update drops `BB_BINARY_PATH`. Not adopted: waiting for the file log before the read-only check (the warning is written at `main.rs:1159`, before the server binds, and the check runs after `/health` answers), and clearing old app logs (needs a runner that keeps state). Gemini's worry about the HTTPS port was already covered by `bind_with_retry` in `tls.rs`.
 
 ## What bit us
 
