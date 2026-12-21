@@ -61,12 +61,9 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.aztec/versions/${{ steps.detect.outputs.version }}
-        # The salt is load-bearing, not decoration. The aztec version alone does not identify the
-        # tree: the recipe below (Node, npm, its age gate, the allowed install scripts) shapes it too, and
-        # before 6.0.0-rc.4 the installer resolved transitive dependencies unlocked, which is how
-        # `snappy@7.4.0` got in. Once a broken tree is cached, the install step is skipped by its
-        # `cache-hit` guard and any fix applied THERE never runs; the cache just keeps serving the
-        # breakage. Bump this salt whenever the install recipe changes so the remedy is exercised.
+        # The Aztec version alone does not identify the tree: the recipe below (Node, npm, its age
+        # gate, the allowed install scripts) shapes it too. A cache hit skips the install, so change
+        # the salt with the recipe, or the cache keeps serving the old tree.
         key: ${{ runner.os }}-aztec-${{ steps.detect.outputs.version }}-minage7-node26-npm12-exactexempt-allowscripts5
 
     - name: Install Aztec CLI
@@ -85,8 +82,7 @@ runs:
         # The quarantine would also ETARGET the Aztec release itself for its first 7 days, so the
         # reviewed names in `installer-aztec-packages.txt` are exempt, one exact name each (a scope
         # glob would exempt a new package unreviewed), and the graph check below holds the list
-        # exact. `min-release-age-exclude` needs npm 12; Node
-        # 26.15.0 bundles npm 11.
+        # exact. `min-release-age-exclude` needs npm 12; Node 26.15.0 bundles npm 11.
         npm install -g npm@12.0.2
         AZTEC_LIST="$GITHUB_WORKSPACE/.github/actions/setup-aztec/installer-aztec-packages.txt"
         # npm 12 blocks dependency install scripts by default (allowScripts). Reviewed minimal

@@ -49,7 +49,8 @@ npm install @alejoamiras/presto-noir@2.1.0 @aztec-foundation/bb.js@6.0.0
 npm install @alejoamiras/presto-noir@1 @aztec/bb.js@5.2.0
 ```
 
-The bb.js peer (`@aztec-foundation/bb.js` from 2.0.0, `@aztec/bb.js` before) is pinned **exactly** to
+A bare install resolves npm `latest`, which can trail the newest release, so install the version for
+your bb.js by name. The bb.js peer (`@aztec-foundation/bb.js` from 2.0.0, `@aztec/bb.js` before) is pinned **exactly** to
 the release this adapter is tested against (`TESTED_BB_VERSION`, see [Compatibility](#compatibility));
 a project already on that bb.js keeps its single copy. The 2.x line serves bb.js 6.0.0 and the 1.x line 5.2.0. The transport comes from [`@alejoamiras/presto-core`](../sdk-core/README.md),
 an exact-pinned dependency. Native proving needs Presto **1.1.0** or newer, and **1.1.3** or newer for

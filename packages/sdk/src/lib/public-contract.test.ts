@@ -53,6 +53,15 @@ describe("public contract (F-05 doc-sync guard)", () => {
     expect(readme).toContain("setForceLocal");
   });
 
+  test("README + MIGRATION + packaged SKILL install the version built for the pinned Aztec", () => {
+    const { dependencies } = JSON.parse(read("../../package.json"));
+    for (const doc of ["README.md", "MIGRATION.md", ".claude/skills/presto/SKILL.md"]) {
+      expect(read(`../../${doc}`)).toContain(
+        `npm install @alejoamiras/presto@${dependencies["@aztec-labs/stdlib"]}`,
+      );
+    }
+  });
+
   test("README + SKILL phase tables both document the `denied` phase", () => {
     expect(read("../../README.md")).toContain("`denied`");
     expect(read("../../.claude/skills/presto/SKILL.md")).toContain("`denied`");

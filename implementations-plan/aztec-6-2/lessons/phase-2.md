@@ -13,6 +13,18 @@
 - Tarball consumers: both adapters resolve, typecheck and load. presto brings one `@aztec-labs/stdlib`.
 - Release planner: core 1.3.0 and banners 1.2.1 reused, noir 3.0.0 and presto 6.2.0 published.
 
+## Review of the arc 2 diff
+
+| Round | Codex (gpt-6.2-sol, high) | Gemini (neon, high) |
+|---|---|---|
+| 1 | `conditional approve` | `reject` |
+
+- `GEMINI: answered (neon high rev=9e67777 in=262744 out=33320 cached=4052069 tools=97 5m10s)`
+- Adopted from both: `packages/sdk/.claude/skills/presto/SKILL.md`, which ships in the npm package, still installed 6.0.0 by a bare name; the READMEs now say that `latest` can trail the newest release; the cache-salt comment is shorter. A contract test now requires the pinned version in all three install docs.
+- Not adopted as worded: "`latest` remains on its previous release". It would become false inside the published README on the day of the promotion.
+
 ## What bit us
+
+- **ripgrep skips hidden folders.** The version sweep missed the packaged skill under `.claude/`. Use `git grep` for a sweep that must be complete.
 
 - **The anonymous GitHub API limit is 60 calls an hour per address**, shared by everything on this machine. The first run failed on it: Presto answered 403 as a failed download and the SDK fell back to WASM. Check `https://api.github.com/rate_limit` (free) before a cold-download test.
