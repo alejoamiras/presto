@@ -37,11 +37,12 @@ runs:
           echo "foundation=$FOUNDATION"
         } >> "$GITHUB_OUTPUT"
 
-    - name: Install Node.js 24
+    # Aztec's installer refuses Node below 26.12.0 since 6.2.0.
+    - name: Install Node.js 26
       if: inputs.skip_cli != 'true'
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
-        node-version: 24.22.1
+        node-version: 26.15.0
 
     - name: Install Foundry
       if: inputs.skip_cli != 'true'
@@ -60,13 +61,10 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.aztec/versions/${{ steps.detect.outputs.version }}
-        # The salt is load-bearing, not decoration. The aztec version alone does not identify the
-        # tree: the recipe below (npm, its age gate, the allowed install scripts) shapes it too, and
-        # before 6.0.0-rc.4 the installer resolved transitive dependencies unlocked, which is how
-        # `snappy@7.4.0` got in. Once a broken tree is cached, the install step is skipped by its
-        # `cache-hit` guard and any fix applied THERE never runs; the cache just keeps serving the
-        # breakage. Bump this salt whenever the install recipe changes so the remedy is exercised.
-        key: ${{ runner.os }}-aztec-${{ steps.detect.outputs.version }}-minage7-npm12-exactexempt-allowscripts6
+        # The Aztec version alone does not identify the tree: the recipe below (Node, npm, its age
+        # gate, the allowed install scripts) shapes it too. A cache hit skips the install, so change
+        # the salt with the recipe, or the cache keeps serving the old tree.
+        key: ${{ runner.os }}-aztec-${{ steps.detect.outputs.version }}-minage7-node26-npm12-exactexempt-allowscripts5
 
     - name: Install Aztec CLI
       if: inputs.skip_cli != 'true' && steps.cache-aztec.outputs.cache-hit != 'true'
@@ -84,17 +82,15 @@ runs:
         # The quarantine would also ETARGET the Aztec release itself for its first 7 days, so the
         # reviewed names in `installer-aztec-packages.txt` are exempt, one exact name each (a scope
         # glob would exempt a new package unreviewed), and the graph check below holds the list
-        # exact. `min-release-age-exclude` needs npm 12; Node
-        # 24 bundles npm 11.
+        # exact. `min-release-age-exclude` needs npm 12; Node 26.15.0 bundles npm 11.
         npm install -g npm@12.0.2
         AZTEC_LIST="$GITHUB_WORKSPACE/.github/actions/setup-aztec/installer-aztec-packages.txt"
         # npm 12 blocks dependency install scripts by default (allowScripts). Reviewed minimal
-        # allowlist, exactly the six script-bearing packages in aztec 6.0.0's release lock
+        # allowlist, exactly the five script-bearing packages in aztec 6.2.0's release lock
         # (npm <12 ran ALL install scripts, so this is strictly narrower than the pre-upgrade behavior):
         # bcrypto is REQUIRED (plain node-gyp rebuild, no prebuilds — blocking it kills
         # `aztec start` with "Cannot find module 'bcrypto.node'"); leveldown, lmdb and
-        # msgpackr-extract resolve prebuilds; protobufjs runs a read-only postinstall; unrs-resolver's
-        # `napi-postinstall check` fetches its binding only when the optional package is missing.
+        # msgpackr-extract resolve prebuilds; protobufjs runs a read-only postinstall.
         # Review this list when the blocked-packages warning names new entries.
         # Mechanism: a userconfig FILE, NOT the flag/env form — npm 12 rejects --allow-scripts on
         # project-scoped installs (EALLOWSCRIPTS; the installer uses `npm ci --prefix`). A
@@ -108,7 +104,7 @@ runs:
         while IFS= read -r name; do
           echo "min-release-age-exclude[]=$name" >> "$NPMRC"
         done < "$AZTEC_LIST"
-        for p in bcrypto@5.5.2 leveldown@6.1.1 lmdb@3.2.0 msgpackr-extract@3.0.2 protobufjs@7.6.6 unrs-resolver@1.9.0; do
+        for p in bcrypto@5.5.2 leveldown@6.1.1 lmdb@3.2.0 msgpackr-extract@3.0.2 protobufjs@7.6.6; do
           echo "allow-scripts[]=$p" >> "$NPMRC"
         done
         export NPM_CONFIG_USERCONFIG="$NPMRC"
