@@ -2,7 +2,8 @@
 # Sourced by updater-smoke.sh (macOS) and updater-smoke-linux.sh: how the app under test is
 # launched and stopped, and the modes whose checks are identical on both. The caller defines
 # APP_BIN, HEALTH, WORK, SERVE_DIR, CONFIG_DIR, N_VERSION, N_ARTIFACTS_DIR, PLATFORM_KEY, N_SIG,
-# N_SIZE, N_BASENAME, ARTIFACT_HOST, REPO_ROOT and log(). Written for macOS's bash 3.2.
+# N_SIZE, N_BASENAME, ARTIFACT_HOST, REPO_ROOT and log(), and on macOS APP_LOG_DIR. Written for
+# macOS's bash 3.2.
 
 # The feed's artifact prefix before it goes silent: well below any real payload.
 # shellcheck disable=SC2034  # read by the sourcing script
@@ -35,8 +36,10 @@ launch_app() {
   return 1
 }
 
-# Ends the launched process group, then waits for /health to close so the next launch can bind it.
+# Ends the launched process group and, after a macOS update, the app LaunchServices relaunched outside
+# it, then waits for /health to close so the next launch can bind it.
 stop_app() {
+  local relaunched
   kill -TERM -"$APP_PID" 2>/dev/null || true
   for _ in $(seq 1 20); do
     kill -0 -"$APP_PID" 2>/dev/null || break
@@ -44,11 +47,15 @@ stop_app() {
   done
   kill -KILL -"$APP_PID" 2>/dev/null || true
   wait "$APP_PID" 2>/dev/null || true
+  relaunched="$(health_listener)"
+  if [ -n "$relaunched" ] && [ "$(ps -o comm= -p "$relaunched")" = "$APP_BIN" ]; then
+    kill -TERM "$relaunched" 2>/dev/null || true
+  fi
   for _ in $(seq 1 30); do
     curl -sf --max-time 3 "$HEALTH" >/dev/null 2>&1 || return 0
     sleep 1
   done
-  echo "::error::/health still answers after the app's process group was killed"
+  echo "::error::/health still answers after the app was stopped"
   return 1
 }
 
@@ -302,10 +309,17 @@ assert_release_feed_order() {
 }
 
 assert_never_read_only() {
-  if grep -l "running read-only" "$WORK"/app*.log; then
-    echo "::error::a launch ran with a read-only config"
-    return 1
+  local logs=("$WORK"/app*.log)
+  if [ -n "${APP_LOG_DIR:-}" ]; then
+    logs+=("$APP_LOG_DIR"/presto.*.log)
   fi
+  grep -l "running read-only" "${logs[@]}"
+  case $? in
+    1) return 0 ;;
+    0) echo "::error::a launch ran with a read-only config" ;;
+    *) echo "::error::could not read every app log" ;;
+  esac
+  return 1
 }
 
 # The feed log's length: a launch reads only the requests after its mark.

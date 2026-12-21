@@ -18,6 +18,7 @@ Adopted: `tauri-plugin-webdriver` 0.2.4 (0.2.1 binds WebView2 0.38 while Tauri 2
 - **An advisory can land mid-review.** GHSA-wp8c-jm64-5g84 (`parse5`) entered the npm feed two hours after the first clean audit. Rerun the audit right before a release dispatch.
 - **`parse5` 8 works under a `cheerio` that asks for 7** when the importer is an ES module. The override is tested with the advisory's own crash input.
 - **A Linux build cannot show a Windows type mismatch.** After a Tauri minor, compare the `webview2-com` versions in `Cargo.lock`: two of them mean that a plugin is behind.
+- **Tauri 2.12 relaunches a macOS app through LaunchServices** (`open -n -g`, `tauri` `src/process.rs`), so an updated app is no longer in the old one's process group and has no stdout. The macOS `rc-lifecycle` smoke failed on its leg B: R was installed and served `/health`, but the smoke's group kill could not reach it. The smoke now also stops the listener on `/health` when its executable is the installed app's, and looks for `running read-only` in the app's own log files, which a relaunch no longer writes to the captured stdout. The app needs no change: `bind_with_retry` waits up to 5 s for the old instance's port, and the autostart agent restarts only a failed exit.
 - **`presto-server` has no `--help`**: an unknown flag starts the server on the default port.
 - **An exported `NARGO_HOME` leaks into an "isolated" Aztec install.** Run the installer under `env -i`.
 - **`pack-candidate.ts` cannot run twice at once in one tree**: it rewrites manifests in place.
