@@ -19,9 +19,11 @@
 |---|---|---|
 | 1 | `conditional approve` | `reject` |
 | 2 | `conditional approve` | `approve` |
+| 3 | `approve` | `approve` |
 
 - `GEMINI: answered (neon high rev=9e67777 in=262744 out=33320 cached=4052069 tools=97 5m10s)`
 - `GEMINI: answered (neon high rev=d13e382 in=16556 out=1974 cached=796719 tools=4 0m28s)`
+- `GEMINI: answered (neon high rev=eab1eab in=5217 out=1339 cached=548347 tools=3 0m16s)`
 - Adopted from both: `packages/sdk/.claude/skills/presto/SKILL.md`, which ships in the npm package, still installed 6.0.0 by a bare name; the READMEs now say that `latest` can trail the newest release; the cache-salt comment is shorter. The landing page, `llms.txt` and the app README had the same bare install. `scripts/integrator-docs.test.ts` now requires the pinned version in all six install docs and refuses a bare one.
 - Not adopted as worded: "`latest` remains on its previous release". It would become false inside the published README on the day of the promotion.
 
