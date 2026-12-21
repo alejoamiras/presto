@@ -100,7 +100,8 @@ Aztec dApp                                   Noir dApp
 ### For dApp developers (SDK)
 
 ```bash
-npm install @alejoamiras/presto                    # SDK for Aztec v6 (6.0.0); native proving needs the Presto app 1.1.3+
+npm install @alejoamiras/presto@6.2.0              # SDK for Aztec 6.2.0; native proving needs the Presto app 1.1.3+
+npm install @alejoamiras/presto@6.0.0-revision.1   # SDK for Aztec 6.0.0
 npm install @alejoamiras/presto@5.2.0-revision.5   # SDK for Aztec v5 (5.2.0)
 ```
 
@@ -134,8 +135,9 @@ confirmed, current-tab-only HTTP escape hatch by setting both `httpsOnly: false`
 ### For Noir circuits (`@alejoamiras/presto-noir`)
 
 ```bash
-npm install @alejoamiras/presto-noir @aztec-foundation/bb.js@6.0.0   # Aztec v6 (6.0.0)
-npm install @alejoamiras/presto-noir@1 @aztec/bb.js@5.2.0            # Aztec v5
+npm install @alejoamiras/presto-noir@3.0.0 @aztec-foundation/bb.js@6.2.0   # Aztec 6.2.0
+npm install @alejoamiras/presto-noir@2.1.0 @aztec-foundation/bb.js@6.0.0   # Aztec 6.0.0
+npm install @alejoamiras/presto-noir@1 @aztec/bb.js@5.2.0                  # Aztec v5
 ```
 
 ```typescript

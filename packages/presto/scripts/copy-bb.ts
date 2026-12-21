@@ -104,6 +104,11 @@ export const WINDOWS_BB_CHECKSUMS: Record<string, WindowsBbPin> = {
     provenance: "manual-review",
     note: "v6.0.0 asset (the bb.js Aztec 6.0.0 pins), reviewed 2026-10-22: stable release published 2026-10-22 by AztecBot, uploaded by AztecBot; downloaded-file sha256sum EQUALS the GitHub API asset digest (8390827 bytes). The tag names commit 654cc60, as every v6 tag before it does, so it is not evidence. Diff against the 6.0.0-rc.7 pin (re-downloaded, still d4cffc1e…6b44): same size (46878208 bytes), and the only differing bytes are 5 in the embedded version string (6.0.0-rc.7 → 6.0.0). Reproduce: curl -fsSL -o bb.tar.gz https://github.com/AztecProtocol/barretenberg/releases/download/v6.0.0/barretenberg-amd64-windows.tar.gz && sha256sum bb.tar.gz. Change-detector only (SEC-02).",
   },
+  "6.2.0": {
+    sha256: "38424ecbfea3d6b4de3dc659ceac60a968316ef8729e210c2c659dfef238cfd6",
+    provenance: "manual-review",
+    note: "v6.2.0 asset (the bb.js Aztec 6.2.0 pins), reviewed 2026-12-21: stable release published 2026-12-10 by AztecBot; downloaded-file sha256sum EQUALS the GitHub API asset digest (8412280 bytes). The tag names commit 654cc60, as every v6 tag before it does, so it is not evidence. Diff against the 6.0.0 pin: still a single bb.exe (PE x86-64, 47400960 bytes, embeds 6.2.0), no bundled DLLs, identical imported-DLL set. .text grew about 0.5 MB; bb.js 6.2.0's amd64-linux bb grew about 0.3 MB over 6.0.0's, so the growth is upstream. Reproduce: curl -fsSL -o bb.tar.gz https://github.com/AztecProtocol/barretenberg/releases/download/v6.2.0/barretenberg-amd64-windows.tar.gz && sha256sum bb.tar.gz. Change-detector only (SEC-02).",
+  },
 };
 
 export function windowsBbReleaseTag(version: string): string {

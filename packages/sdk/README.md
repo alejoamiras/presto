@@ -17,8 +17,10 @@ TypeScript SDK that routes Aztec private kernel proving to a local native presto
 ## Installation
 
 ```bash
-# Aztec v6 (6.0.0), npm `latest`
-npm install @alejoamiras/presto
+# Aztec 6.2.0
+npm install @alejoamiras/presto@6.2.0
+# Aztec 6.0.0
+npm install @alejoamiras/presto@6.0.0-revision.1
 # Aztec v5 (5.2.0, `@aztec/*` packages)
 npm install @alejoamiras/presto@5.2.0-revision.5
 ```
