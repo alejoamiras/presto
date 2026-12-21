@@ -41,7 +41,8 @@ uuid = { version = "1", features = ["v4"] }
 # floor-commit) across concurrent app instances. Battle-tested, stable flock primitive.
 fs2 = "0.4"
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
-tauri-plugin-webdriver = { version = "0.2", optional = true }
+# Its WebView2 bindings must be the version Tauri uses: a mismatch fails only the Windows build.
+tauri-plugin-webdriver = { version = "0.2.4", optional = true }
 axum = "0.8"
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
@@ -61,6 +62,7 @@ http = "1"
 # with a real parser (plan D15): it is ALREADY compiled into every build via tauri-utils, so this
 # direct dependency adds zero crates.
 plist = "1"
+# 2.14.1 is the first release on zip 9; zip 4 has known extraction flaws.
 tauri-plugin-updater = "2.14.1"
 tauri-plugin-process = "2"
 # The native picker, registered from Rust with no `dialog:*` grant, so its JS commands stay

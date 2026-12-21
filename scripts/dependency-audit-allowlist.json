@@ -14,7 +14,7 @@
       "id": "GHSA-25mm-r35j-6hgm",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -22,7 +22,7 @@
       "id": "GHSA-343g-5v7x-x325",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -30,7 +30,7 @@
       "id": "GHSA-3wwj-8j6r-q339",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -38,7 +38,7 @@
       "id": "GHSA-4pf9-5fpx-xmr6",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -46,7 +46,7 @@
       "id": "GHSA-5qxq-cgm8-6j7r",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -54,7 +54,7 @@
       "id": "GHSA-6wwr-g865-f46r",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -62,7 +62,7 @@
       "id": "GHSA-72fp-85cc-g945",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -70,7 +70,7 @@
       "id": "GHSA-7c32-79xj-j3jp",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -78,7 +78,7 @@
       "id": "GHSA-9239-v992-p74f",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -86,7 +86,7 @@
       "id": "GHSA-98v3-7xjr-fg83",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -94,7 +94,7 @@
       "id": "GHSA-9hmx-4f52-v64x",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -102,7 +102,7 @@
       "id": "GHSA-ffhw-4r4q-5cwv",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -110,7 +110,7 @@
       "id": "GHSA-gvrf-jx37-rjv5",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -118,7 +118,7 @@
       "id": "GHSA-hqgx-p3r3-2cfg",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -126,7 +126,7 @@
       "id": "GHSA-jmj2-9c5q-vw73",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -134,7 +134,7 @@
       "id": "GHSA-mhqm-9wj8-w7r4",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -142,7 +142,7 @@
       "id": "GHSA-mpg7-vg3p-wc3m",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -150,7 +150,7 @@
       "id": "GHSA-ph3c-p786-j4rp",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -158,7 +158,7 @@
       "id": "GHSA-qv2w-fc3h-pm27",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -166,7 +166,7 @@
       "id": "GHSA-rgjp-p5j7-w36x",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -174,7 +174,7 @@
       "id": "GHSA-wpwg-r92p-fjjh",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     },
     {
@@ -182,7 +182,7 @@
       "id": "GHSA-xm6h-2993-3ch9",
       "package": "tar",
       "expires": "2027-01-31",
-      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. Only the playground's production build runs this npm: it installs our own published adapters and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
+      "reason": "npm bundles tar 7.5.22 and no npm release carries a fix. It extracts packages only in the playground's production build, beside the Workers deploy token, and in the CI job that repeats that build: npm installs our published packages and their dependencies without scripts, before their provenance is checked, then audits their signatures and packs them.",
       "upgrade": "Remove when an npm release bundles a fixed tar; raise the playground's npm pin to it."
     }
   ]

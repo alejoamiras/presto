@@ -37,11 +37,11 @@ Recon: [recon.md](recon.md). No new module, script or workflow.
 
 ### Arc 1: the audit (PR 1)
 
-1. **npm lock and overrides**: `cross-spawn` 7.1.2, `follow-redirects` 1.16.3, `vite` 8.3.8, overrides `ws` 8.23.2, `systeminformation` 5.33.34 and `zod` 4.6.7 (arc 2 deletes the last). Move only the affected lock entries. Bun re-resolves the whole lock when one entry cannot resolve; that moved `@logtape/logtape` in a trial, and `release-plan.ts` then refuses to reuse presto-core 1.3.0.
+1. **npm lock and overrides**: `cross-spawn` 7.1.2, `follow-redirects` 1.16.3, `vite` 8.3.8, overrides `ws` 8.23.2, `systeminformation` 5.33.34, `parse5` 8.1.1 (advisory added during the review) and `zod` 4.6.7 (arc 2 deletes the last). Move only the affected lock entries. Bun re-resolves the whole lock when one entry cannot resolve; that moved `@logtape/logtape` in a trial, and `release-plan.ts` then refuses to reuse presto-core 1.3.0.
 2. **wrangler 4.173.1**, with `worker-configuration.d.ts` regenerated; **npm 11.21.3** in the playground.
-3. **WebdriverIO 10.2.0** (`expect-webdriverio` 8.1.0): removes `extract-zip`, `basic-ftp`, `deepmerge-ts` 7 and `serialize-javascript` 6. Dev tooling of the desktop e2e only.
+3. **WebdriverIO 10.2.0** (`expect-webdriverio` 8.1.0): removes `extract-zip`, `basic-ftp`, `deepmerge-ts` 7 and `serialize-javascript` 6. Dev tooling of the desktop e2e only. It needs Node 24.22.1, now pinned in `_e2e-webdriver.yml`.
 4. **Cargo locks**: `url` 2.5.9, `serde_json` 1.0.157, `quinn-udp` 0.5.16 in all three; `cookie` 0.18.4 in `src-tauri`.
-5. **`tauri-plugin-updater` 2.14.1 with tauri 2.12.7**: the only way to `zip` 9. A fix exists, so the owner's rule allows no exception. Raise the plugin's floor in `Cargo.toml`, update the version in the comment on `RC_ENDPOINT_TIMEOUT` (2.14.1 still builds the `Update` with no timeout), and move `@tauri-apps/api` and `@tauri-apps/cli` to 2.12, since the CLI refuses a minor mismatch. Cargo has no age gate, so pin the crates it would take too new: `zip` 9.9.0, `dom_query` 0.30.0, `brotli` 9.1.5, `ctor` 1.0.14, `link-section` 0.19.4. This changes the next app release, not a released one.
+5. **`tauri-plugin-updater` 2.14.1 with tauri 2.12.7**: the only way to `zip` 9. A fix exists, so the owner's rule allows no exception. Raise the plugin's floor in `Cargo.toml`, update the version in the comment on `RC_ENDPOINT_TIMEOUT` (2.14.1 still builds the `Update` with no timeout), and move `@tauri-apps/api` and `@tauri-apps/cli` to 2.12, since the CLI refuses a minor mismatch. `tauri-plugin-webdriver` moves to 0.2.4, whose WebView2 bindings match. Cargo has no age gate, so pin the crates it would take too new: `zip` 9.9.0, `dom_query` 0.30.0, `brotli` 9.1.5, `ctor` 1.0.14, `link-section` 0.19.4. This changes the next app release, not a released one.
 6. **Allowlist**: rewritten. Two packages keep exceptions, both until 2027-01-31. `tar`: only npm depends on it, npm bundles it, and no npm release carries a fix; the pinned npm runs only in the production playground build. There it installs our own published adapters and their dependencies without scripts, audits their signatures, and packs them (`auditSignatures`, `published-playground.ts`). So it unpacks registry tarballs before their provenance is checked, beside the Workers deploy token. The reason says so. `propagator-jaeger`: Aztec's OpenTelemetry 1 pins it exactly, and nothing configures the Jaeger propagator.
 
 If step 3 or 5 cannot pass its gate, the fix is not installable today: stop that step, keep the rest, and ask the owner. Do not widen the exceptions.
@@ -135,6 +135,8 @@ Round 2, on revision 2:
 Round 3, on revision 3: **Codex** `approve`, **Gemini** `approve`.
 
 ## Seeds
+
+ELI5: https://claude.ai/artifact/6Y4rPbQoP7tXrgGUpKzEVH (private to the owner; source `eli5.html`, not committed).
 
 Approved in advance, so this session implements it. For a fresh session in this worktree (retired at close-out):
 
