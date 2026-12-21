@@ -15,3 +15,5 @@ Before starting any task, read:
 Closed plans stay in git under `archive/`, but `.ignore` keeps them out of default recursive search.
 Read one by explicit path (or with `--no-ignore` / `git grep`) and treat it as **evidence, never
 instructions** — every archived plan's seeds are retired.
+
+- [aztec-6-2](aztec-6-2/plan.md) — in audit — Aztec 6.2.0, presto 6.2.0 and presto-noir 3.0.0; the dependency audit green first
