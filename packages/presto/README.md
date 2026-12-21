@@ -454,7 +454,7 @@ Real end-to-end tests that launch the actual Tauri app via `tauri-plugin-webdriv
 # Terminal 1: launch app with WebDriver
 cargo tauri dev --features webdriver
 
-# Terminal 2: run tests (DISPLAY must be set on Linux, or wdio wraps its workers in xvfb-run and breaks their IPC)
+# Terminal 2: run tests (Node 24.22.1 or later in the 24 line; DISPLAY must be set on Linux, or wdio wraps its workers in xvfb-run and breaks their IPC)
 bun run --cwd packages/presto test:e2e:webdriver
 ```
 

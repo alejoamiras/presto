@@ -5,8 +5,10 @@
 | Round | Codex (gpt-6.2-sol, high) | Gemini (neon, high) |
 |---|---|---|
 | 1 | `reject` | `conditional approve` |
+| 2 | `approve` | `approve` |
 
 - `GEMINI: answered (neon high rev=9c292aa in=237066 out=42226 cached=4046180 tools=72 6m54s conf=changed)`. The `conf` change is the branch's upstream entry in `.git/config`, written by our own `git push -u` during the call.
+- `GEMINI: answered (neon high rev=07276ec in=27746 out=5908 cached=967109 tools=7 0m50s)`
 - Codex's first answer reviewed nothing: it ran no command and asked for access. It counted for nothing, and the resume quoted the source inline.
 
 Adopted: `tauri-plugin-webdriver` 0.2.4 (0.2.1 binds WebView2 0.38 while Tauri 2.12 binds 0.39, which only a Windows build shows); Node 24.22.1 pinned in `_e2e-webdriver.yml` (WebdriverIO 10 requires it); the `tar` reason names CI's repeat of the production build and the deploy token; a comment on the updater floor.
