@@ -18,3 +18,20 @@ test("the app README opens with the same two pointers", async () => {
   expect(opening).toContain("README.md#presto-and-aztec-versions");
   expect(opening).toContain("@alejoamiras/presto-banners");
 });
+
+test("install docs name the SDK version the workspace builds, never the bare package", async () => {
+  const { dependencies } = JSON.parse(await read("packages/sdk/package.json"));
+  const pinned = `npm install @alejoamiras/presto@${dependencies["@aztec-labs/stdlib"]}`;
+  for (const doc of [
+    "README.md",
+    "packages/sdk/README.md",
+    "packages/sdk/MIGRATION.md",
+    "packages/sdk/.claude/skills/presto/SKILL.md",
+    "packages/landing/index.html",
+    "packages/landing/public/llms.txt",
+  ]) {
+    const text = await read(doc);
+    expect(text, doc).toContain(pinned);
+    expect(text, doc).not.toMatch(/npm install @alejoamiras\/presto(?![@-])/);
+  }
+});

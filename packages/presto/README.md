@@ -6,7 +6,7 @@ If dApps integrate the SDK, a single desktop install can provide native-speed pr
 
 [![Presto](https://github.com/alejoamiras/presto/actions/workflows/presto.yml/badge.svg)](https://github.com/alejoamiras/presto/actions/workflows/presto.yml)
 
-> **dApp developer?** You're looking for the [SDK package](../sdk/README.md) — `npm install @alejoamiras/presto` gives your app native proving with zero user-side configuration. This app's version is not an Aztec version: it proves with the `bb` release your SDK sends, fetched on first use ([Presto and Aztec versions](../../README.md#presto-and-aztec-versions)). Ask users to install or connect it with `<presto-banner>` from [`@alejoamiras/presto-banners`](../banners/README.md).
+> **dApp developer?** You're looking for the [SDK package](../sdk/README.md) — it gives your app native proving with zero user-side configuration; install the version for your Aztec release. This app's version is not an Aztec version: it proves with the `bb` release your SDK sends, fetched on first use ([Presto and Aztec versions](../../README.md#presto-and-aztec-versions)). Ask users to install or connect it with `<presto-banner>` from [`@alejoamiras/presto-banners`](../banners/README.md).
 
 ## Installation
 
