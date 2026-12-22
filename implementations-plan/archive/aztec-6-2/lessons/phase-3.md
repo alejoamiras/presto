@@ -25,3 +25,7 @@ Host role: GitHub Actions in this repository, publishing through npm's trusted p
 ## Not run
 
 The testnet smoke. The 6.2.0 SponsoredFPC is neither deployed nor funded on testnet, and the throwaway signer file was missing. See #203.
+
+## Panel on the close-out
+
+`GEMINI: answered (neon high rev=1a3c85c in=230018 out=48935 cached=2636209 tools=90 6m41s)`. The decisions are in `panel-log.md`.

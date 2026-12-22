@@ -24,7 +24,7 @@ decision_panel: on (no open Ask for it)
   - No app release: the released Presto 1.2.2 downloads `bb` 6.2.0 and proves with it.
 - **Changed on the way**: Tauri 2.12 relaunches an updated macOS app through LaunchServices, so the macOS updater smoke now stops and reads that app differently. The testnet smoke did not run, because the signer that funds the 6.2.0 sponsor contract was not on the machine. By the owner's rule, the SDK shipped and the playground stays on its last build.
 - **With the owner**: npm `latest`, which still serves presto 6.0.0-revision.1 and presto-noir 2.1.0.
-- **Known limits**: none new. `tauri-plugin-updater` 2.14.1 tries the next directory when one is missing, so #192 ends with the next app release.
+- **Known limits**: none new. `tauri-plugin-updater` 2.14.1 tries the next directory when one is missing, so #192 ends for updates made from the next app release; an update out of 1.2.2 can still hit it.
 - **Open items**: #203 (the playground, held by draft PR #202).
 
 # Aztec 6.2.0 and SDK 6.2.0

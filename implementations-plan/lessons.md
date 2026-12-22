@@ -39,7 +39,8 @@ not belong here. Sections are stable; append, never re-sort.
 - **`minimumReleaseAge` is npm-only** — `cargo update` took 27 crates under 7 days old; diff a fresh
   `.crate` against its tag. `archive/presto-rustls-fix/lessons/phase-1.md`
 - **Wrangler: any bump fails `release-feed`'s typecheck** until `worker-configuration.d.ts` is
-  regenerated (2026-12, 4.173). `archive/deps-1/lessons/phase-1.md`
+  regenerated; `kv key get --remote` errors on a missing key, so list first. (2026-12, 4.173)
+  `archive/deps-1/lessons/phase-1.md`, `archive/rc-update-channel/lessons/phase-7.md`
 - **`bun --config /dev/null <script>` exits 0 without running it**; only `--config=/dev/null` works.
   (2026-10, Bun 1.4.2) `archive/verified-sites-feed/lessons/phase-2.md`
 - **`bun.lock` records a bundling package's declared deps, not its `bundleDependencies`** — `bun
@@ -71,6 +72,8 @@ not belong here. Sections are stable; append, never re-sort.
   `Network.loadingFailed` tells them apart. `archive/lna-consent/lessons/arc-2-review.md`
 - **An Aztec local network accepts fake proofs** unless `DEBUG_FORCE_TX_PROOF_VERIFICATION=true`.
   (2026-10, 6.0.0-rc.3) `archive/presto-rc3/lessons/phase-4.md`
+- **Pin a test host to `.test`, not `.invalid`** — resolvers may NXDOMAIN `.invalid` before the hosts
+  file (RFC 6761 §6.4). `archive/rc-update-channel/lessons/phase-0.md`
 - **Env vars and `flock` probes need the test process alone** (a var leaks into concurrent tests; a
   spawned child holds every fd until exec) — use core's `run_alone()`.
   `archive/custom-bb/lessons/phase-2.md`, `archive/tests-1/lessons/phase-0.md`
@@ -97,6 +100,8 @@ not belong here. Sections are stable; append, never re-sort.
   `.map`. `archive/release-1/lessons/review-round-3.md`
 - **A lane staging artifacts by a fixed name list drops a new one silently** — grep every per-OS
   lane when the signer adds a file. (#144)
+- **An AppImage update out of Presto 1.2.2 or older needs the XDG cache dir** when `/tmp` is its own
+  device, as on Ubuntu 26.04 runners (tauri-plugin-updater 2.11). `archive/release-2/recon.md`
 - **The account's repositories share CI runners** — a run can queue for half an hour, so time a
   watchdog from the last unfinished state, not the dispatch. `archive/aztec-6-2/lessons/phase-3.md`
 
@@ -118,6 +123,8 @@ not belong here. Sections are stable; append, never re-sort.
   `archive/presto-noir/lessons/arc-1-review.md`
 - **`Command` escapes quotes as `\"`, which `cmd.exe` mangles** — use `current_dir()`.
   `archive/presto-noir/lessons/audit-fixes.md`
+- **A refused loopback connect takes ~2 s, and a path beneath a file is `NotFound`**.
+  `archive/verified-sites-feed/lessons/phase-10.md`
 - **A byte-compared fixture needs `-text` in `.gitattributes`** — the checkout makes it CRLF.
   `archive/rc-update-channel/lessons/phase-1.md`
 
