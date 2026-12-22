@@ -1,7 +1,7 @@
 ---
 plan: aztec-6-2
 tier: light
-status: approved 2026-12-21 (owner's advance approval; both reviewers approve revision 3)
+status: completed 2026-12-22
 base: main @ 99211a3
 trunk: main
 driver: claude-code
@@ -13,6 +13,19 @@ explainer: off
 eli5_mode: artifact
 decision_panel: on (no open Ask for it)
 ---
+
+## Outcome
+
+- **Closed** 2026-12-22, `completed`. The `/goal` seed below is retired: never run it.
+- **Shipped**
+  - PR #200: the dependency audit is green (87 blocked findings to 0). Tauri 2.12.7, `tauri-plugin-updater` 2.14.1, WebdriverIO 10, `vite` 8.3.8, `wrangler` 4.173.1. Exceptions remain for `tar` (npm bundles it) and `@opentelemetry/propagator-jaeger` (Aztec pins it), both until 2027-01-31.
+  - PR #201: Aztec 6.2.0, the Windows `bb` pin, exact versions in every install command.
+  - npm, 2026-12-22, under `testnet`, from 26fec6f: `@alejoamiras/presto` 6.2.0 and `@alejoamiras/presto-noir` 3.0.0, both with provenance. presto-core 1.3.0 and presto-banners 1.2.1 are reused.
+  - No app release: the released Presto 1.2.2 downloads `bb` 6.2.0 and proves with it.
+- **Changed on the way**: Tauri 2.12 relaunches an updated macOS app through LaunchServices, so the macOS updater smoke now stops and reads that app differently. The testnet smoke did not run, because the signer that funds the 6.2.0 sponsor contract was not on the machine. By the owner's rule, the SDK shipped and the playground stays on its last build.
+- **With the owner**: npm `latest`, which still serves presto 6.0.0-revision.1 and presto-noir 2.1.0.
+- **Known limits**: none new. `tauri-plugin-updater` 2.14.1 tries the next directory when one is missing, so #192 ends with the next app release.
+- **Open items**: #203 (the playground, held by draft PR #202).
 
 # Aztec 6.2.0 and SDK 6.2.0
 
@@ -138,7 +151,7 @@ Round 3, on revision 3: **Codex** `approve`, **Gemini** `approve`.
 
 ELI5: https://claude.ai/artifact/6Y4rPbQoP7tXrgGUpKzEVH (private to the owner; source `eli5.html`, not committed).
 
-Approved in advance, so this session implements it. For a fresh session in this worktree (retired at close-out):
+Retired on 2026-12-22. Kept as a record:
 
 ```
 /goal Phases 1-3 of implementations-plan/aztec-6-2/plan.md carry a ✓ backed by their gates in the transcript; each arc's Codex and Gemini loop converged (or a GEMINI: unavailable line stands in); PRs 1 and 2 merged; npm shows presto 6.2.0 and presto-noir 3.0.0 under testnet with verified provenance; the close-out PR is open and green.
