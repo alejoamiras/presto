@@ -31,13 +31,15 @@ not belong here. Sections are stable; append, never re-sort.
   it off the wire; log `error = &e as &dyn Error` (prints `error.sources`). `archive/server-1/recon.md`
 - **On Linux, Tauri's `.center()` and `prevent_overflow()` ignore the title bar, and
   `primary_monitor()` must run on the main thread** (GDK). `archive/windows-1/recon.md`
+- **Tauri relaunches an updated macOS app through LaunchServices** — new process group, no stdout,
+  no shell environment. (2026-12, 2.12) `archive/aztec-6-2/lessons/phase-1.md`
 
 ## Build, bundling and dependencies
 
 - **`minimumReleaseAge` is npm-only** — `cargo update` took 27 crates under 7 days old; diff a fresh
   `.crate` against its tag. `archive/presto-rustls-fix/lessons/phase-1.md`
 - **Wrangler: any bump fails `release-feed`'s typecheck** until `worker-configuration.d.ts` is
-  regenerated (2026-10, 4.151); `kv key get --remote` errors on a missing key, so list first (4.135).
+  regenerated; `kv key get --remote` errors on a missing key, so list first. (2026-12, 4.173)
   `archive/deps-1/lessons/phase-1.md`, `archive/rc-update-channel/lessons/phase-7.md`
 - **`bun --config /dev/null <script>` exits 0 without running it**; only `--config=/dev/null` works.
   (2026-10, Bun 1.4.2) `archive/verified-sites-feed/lessons/phase-2.md`
@@ -47,6 +49,8 @@ not belong here. Sections are stable; append, never re-sort.
 - **`bun update <transitive>` re-resolves every copy within its ranges**; a scripted edit that
   breaks its JSON makes Bun re-resolve the whole tree. (2026-10, Bun 1.4.2)
   `archive/deps-1/lessons/phase-0.md`
+- **After a Tauri minor, two `webview2-com` versions in `Cargo.lock` mean a plugin is behind** — only
+  a Windows build fails. (2026-12) `archive/aztec-6-2/lessons/phase-1.md`
 
 ## Types and package boundaries
 
@@ -59,8 +63,6 @@ not belong here. Sections are stable; append, never re-sort.
 
 - **`vite preview` serves no COOP/COEP** — no `crossOriginIsolated`, no WASM threads; assert it.
   `archive/presto-noir/lessons/arc-5-review.md`
-- **wdio 9 wraps workers in `xvfb-run` when `DISPLAY` is unset**, killing their IPC.
-  `archive/presto-noir/lessons/phase-6.md`
 - **wdio `browser.refresh()` returns while the old document still answers** — wait for a fresh one.
   `archive/rc-update-channel/lessons/arc-1-review.md`
 - **A test that self-skips with `return` reports `ok`; "green" without a run ID is not green** —
@@ -98,8 +100,10 @@ not belong here. Sections are stable; append, never re-sort.
   `.map`. `archive/release-1/lessons/review-round-3.md`
 - **A lane staging artifacts by a fixed name list drops a new one silently** — grep every per-OS
   lane when the signer adds a file. (#144)
-- **`ubuntu-latest` is Ubuntu 26.04, with `/tmp` on its own device** — tauri-plugin-updater 2.11's
-  AppImage swap then aborts unless the XDG cache dir exists. (2026-10) `archive/release-2/recon.md`
+- **An AppImage update out of Presto 1.2.2 or older needs the XDG cache dir** when `/tmp` is its own
+  device, as on Ubuntu 26.04 runners (tauri-plugin-updater 2.11). `archive/release-2/recon.md`
+- **The account's repositories share CI runners** — a run can queue for half an hour, so time a
+  watchdog from the last unfinished state, not the dispatch. `archive/aztec-6-2/lessons/phase-3.md`
 
 ## npm publishing
 
@@ -131,3 +135,5 @@ not belong here. Sections are stable; append, never re-sort.
 - **A fresh worktree needs `frontend:build` and the `binaries/bb-<triple>` placeholders before any
   `src-tauri` cargo command**, and any build there can rewrite `gen/schemas/*.json`.
   `archive/custom-bb/lessons/phase-1.md`
+- **ripgrep skips hidden folders** — sweep versions with `git grep`; **60 anonymous GitHub API calls
+  an hour** fail a cold `bb` download. `archive/aztec-6-2/lessons/phase-2.md`

@@ -99,3 +99,6 @@ with `rg --no-ignore` / `git grep`.
 - [release-2](release-2/plan.md) — closed 2026-10-28 — the Linux updater smoke creates the XDG
   cache dir that tauri-plugin-updater's AppImage swap needs on ubuntu-26.04, and the owner's dated
   acceptance of three undici advisories turns the audit green (PR #191; known limit #192).
+- [aztec-6-2](aztec-6-2/plan.md) — closed 2026-12-22 — Aztec 6.2.0: presto 6.2.0 and presto-noir
+  3.0.0 on npm `testnet` with no app release, after a green dependency audit that brought Tauri 2.12
+  (PRs #200, #201; open item #203, the playground).
