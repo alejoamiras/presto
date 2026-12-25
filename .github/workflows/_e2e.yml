@@ -57,7 +57,7 @@ jobs:
 
       # F-015: pin the action to a master-history SHA (NOT the @stable-generated commit, which
       # upstream may GC) and select the compiler explicitly via `toolchain:`.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         if: inputs.build_presto
         with:
           toolchain: 1.98.0
@@ -67,7 +67,7 @@ jobs:
       # server/target. Cache that dir only. Use the SAME `shared-key` as the
       # other linux server builds (smoke / release-smoke / release build-headless
       # + setup-presto) so they cross-warm one shared server cache.
-      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         if: inputs.build_presto
         with:
           workspaces: packages/presto/server -> target
